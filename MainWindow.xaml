@@ -46,16 +46,20 @@
 				</ItemsControl.ItemTemplate>
 			</ItemsControl>
 			<Grid Grid.Row="0" Grid.Column="1">
+				<Grid.RowDefinitions>
+					<RowDefinition Height="20"/>
+					<RowDefinition Height="*"/>
+				</Grid.RowDefinitions>
 				<Grid.ColumnDefinitions>
 					<ColumnDefinition Width="0.5*"/>
 					<ColumnDefinition Width="0.5*"/>
 				</Grid.ColumnDefinitions>
-				<StackPanel Orientation="Vertical" Grid.Column="0">
-					<StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-						<TextBlock>Preset name:</TextBlock>
-						<TextBox Text="{Binding PresetName}" Width="200"/>
-						<Button Click="SaveButton_Click">Save preset</Button>
-					</StackPanel>
+				<StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2">
+					<TextBlock>Preset name:</TextBlock>
+					<TextBox Text="{Binding PresetName}" Width="200" MaxLength="16"/>
+					<Button Click="SaveButton_Click">Save preset</Button>
+				</StackPanel>
+				<StackPanel Orientation="Vertical" Grid.Row="1" Grid.Column="0">
 					<GroupBox Header="Pre-FX">
 						<StackPanel Orientation="Vertical">
 							<TextBlock>Noise Gate</TextBlock>
@@ -102,7 +106,7 @@
 						</StackPanel>
 					</GroupBox>
 				</StackPanel>
-				<StackPanel Orientation="Vertical" Grid.Column="1">
+				<StackPanel Orientation="Vertical" Grid.Row="1" Grid.Column="1">
 					<GroupBox Header="Post-FX">
 						<StackPanel Orientation="Vertical">
 							<TextBlock>Type</TextBlock>
