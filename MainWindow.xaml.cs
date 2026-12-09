@@ -470,7 +470,7 @@ namespace VAmp3Editor
 			}
 		}
 
-		private void PastePreset_Click(object sender, RoutedEventArgs e)
+		private void PastePresetWithName_Click(object sender, RoutedEventArgs e)
 		{
 			var button = e.OriginalSource as FrameworkElement;
 			var preset = button?.DataContext as PresetButton;
@@ -486,7 +486,27 @@ namespace VAmp3Editor
 				_presetData[preset.Index] = serializer?.Deserialize(reader) as VAmp3.Preset;
 				SavePreset(preset.Index, _presetData[preset.Index]);
 			}
+		}
 
+		private void PastePresetDataOnly_Click(object sender, RoutedEventArgs e)
+		{
+			var button = e.OriginalSource as FrameworkElement;
+			var preset = button?.DataContext as PresetButton;
+			if (preset == null)
+			{
+				return;
+			}
+
+			var text = Clipboard.GetText();
+			XmlSerializer serializer = new XmlSerializer(typeof(VAmp3.Preset));
+			using (StringReader reader = new StringReader(text))
+			{
+				var presetData = serializer?.Deserialize(reader) as VAmp3.Preset;
+				var oldName = _presetData[preset.Index].PresetName;
+				_presetData[preset.Index] = presetData;
+				_presetData[preset.Index].PresetName = oldName;
+				SavePreset(preset.Index, _presetData[preset.Index]);
+			}
 		}
 
 		public event PropertyChangedEventHandler? PropertyChanged;

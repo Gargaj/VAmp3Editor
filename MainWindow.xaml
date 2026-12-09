@@ -38,7 +38,8 @@
 							<Button.ContextMenu>
 								<ContextMenu>
 									<MenuItem Header="Copy" Click="CopyPreset_Click" />
-									<MenuItem Header="Paste and Save" Click="PastePreset_Click"/>
+									<MenuItem Header="Paste and Save (with name)" Click="PastePresetWithName_Click"/>
+									<MenuItem Header="Paste and Save (data only)" Click="PastePresetDataOnly_Click"/>
 								</ContextMenu>
 							</Button.ContextMenu>
 						</Button>
