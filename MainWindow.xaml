@@ -47,6 +47,7 @@
 					<StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
 						<TextBlock>Preset name:</TextBlock>
 						<TextBox Text="{Binding PresetName}" Width="200"/>
+						<Button Click="SaveButton_Click">Save preset</Button>
 					</StackPanel>
 					<GroupBox Header="Pre-FX">
 						<StackPanel Orientation="Vertical">

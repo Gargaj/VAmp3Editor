@@ -439,7 +439,15 @@ namespace VAmp3Editor
 
 		private void SaveSelectedPreset()
 		{
+			_presetData[SelectedPresetIndex] = CreatePreset();
+			PresetButtonList[SelectedPresetIndex].PresetName = PresetName;
+			PresetButtonList[SelectedPresetIndex].OnPropertyChanged("PresetName");
 			SavePreset(SelectedPresetIndex, _presetData[SelectedPresetIndex]);
+		}
+
+		private void SaveButton_Click(object sender, RoutedEventArgs e)
+		{
+			SaveSelectedPreset();
 		}
 
 		public event PropertyChangedEventHandler? PropertyChanged;

@@ -65,40 +65,6 @@
 
 		public byte[] ToBytes()
 		{
-			List<byte> data = new List<byte>(32);
-			data[0] = AmpGain;
-			data[1] = AmpTreble;
-			data[2] = AmpMid;
-			data[3] = AmpBass;
-			data[4] = AmpVol;
-			data[5] = Presence;
-			data[6] = ReverbMix;
-			data[7] = AmpType;
-			data[8] = FxMixAssign;
-			data[9] = (byte)(FxEnabled ? 1 : 0);
-			data[10] = (byte)(ReverbSendEnabled ? 1 : 0);
-			data[11] = CabinetType;
-			data[12] = ReverbType;
-			data[13] = NoiseGateLevel;
-			data[14] = (byte)(DriveEnabled ? 1 : 0);
-			data[15] = (byte)(WahEnabled ? 1 : 0);
-			data[16] = (byte)PreFxType;
-			data[17] = PreFxParam1;
-			data[18] = PreFxParam2;
-			data[19] = PreFxParam3;
-			data[20] = PreFxParam4;
-			data[21] = (byte)DelayType;
-			data[22] = DelayTimeHi;
-			data[23] = DelayTimeLo;
-			data[24] = DelaySpread;
-			data[25] = DelayFeedback;
-			data[26] = DelayMix;
-			data[27] = (byte)PostFxType;
-			data[28] = PostFxParam1;
-			data[29] = PostFxParam2;
-			data[30] = PostFxParam3;
-			data[31] = PostFxMix;
-
 			var presetName = PresetName;
 			if (presetName.Length > 16)
 			{
@@ -108,8 +74,43 @@
 			{
 				presetName = presetName.PadRight(16, ' ');
 			}
-			data.AddRange(System.Text.Encoding.Default.GetBytes(presetName));
-			return data.ToArray();
+
+			return
+			[
+			  AmpGain,
+			  AmpTreble,
+			  AmpMid,
+			  AmpBass,
+			  AmpVol,
+			  Presence,
+			  ReverbMix,
+			  AmpType,
+			  FxMixAssign,
+			  (byte)(FxEnabled ? 1 : 0),
+			  (byte)(ReverbSendEnabled ? 1 : 0),
+			  CabinetType,
+			  ReverbType,
+			  NoiseGateLevel,
+			  (byte)(DriveEnabled ? 1 : 0),
+			  (byte)(WahEnabled ? 1 : 0),
+			  (byte)PreFxType,
+			  PreFxParam1,
+			  PreFxParam2,
+			  PreFxParam3,
+			  PreFxParam4,
+			  (byte)DelayType,
+			  DelayTimeHi,
+			  DelayTimeLo,
+			  DelaySpread,
+			  DelayFeedback,
+			  DelayMix,
+			  (byte)PostFxType,
+			  PostFxParam1,
+			  PostFxParam2,
+			  PostFxParam3,
+			  PostFxMix,
+				.. System.Text.Encoding.Default.GetBytes(presetName)
+			];
 		}
 		public void FromBytes(ArraySegment<byte> data)
 		{
@@ -145,7 +146,7 @@
 			PostFxParam2 = data[29];
 			PostFxParam3 = data[30];
 			PostFxMix = data[31];
-			PresetName = System.Text.Encoding.Default.GetString(data.Slice(32, 16));
+			PresetName = System.Text.Encoding.Default.GetString(data.Slice(32, 16)).Trim();
 		}
 
 		public override string? ToString()
@@ -260,7 +261,7 @@
 
 		protected override bool ParseCommandData(ArraySegment<byte> data)
 		{
-			ProductID = System.Text.Encoding.Default.GetString(data);
+			ProductID = System.Text.Encoding.Default.GetString(data).Trim();
 			return true;
 		}
 
@@ -275,7 +276,7 @@
 		public byte PresetID { get; set; } = 0;
 		public Preset Preset { get; set; } = null;
 		public override SysExCommand Command { get; } = SysExCommand.WriteSinglePreset;
-		protected override byte[] GetCommandData() { return [PresetID, 0x00, .. Preset.ToBytes()]; }
+		protected override byte[] GetCommandData() { return [PresetID, Preset.Size, .. Preset.ToBytes()]; }
 		protected override bool ParseCommandData(ArraySegment<byte> data)
 		{
 			PresetID = data[0];
@@ -365,7 +366,7 @@
 
 		protected override bool ParseCommandData(ArraySegment<byte> data)
 		{
-			DeviceName = System.Text.Encoding.Default.GetString(data);
+			DeviceName = System.Text.Encoding.Default.GetString(data).Trim();
 			return true;
 		}
 
