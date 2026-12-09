@@ -1,8 +1,10 @@
 ﻿using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Diagnostics.Metrics;
+using System.IO;
 using System.Windows;
 using System.Windows.Controls;
+using System.Xml.Serialization;
 
 namespace VAmp3Editor
 {
@@ -300,17 +302,6 @@ namespace VAmp3Editor
 			));
 		}
 
-		private void PresetButton_Click(object sender, RoutedEventArgs e)
-		{
-			var button = e.OriginalSource as Button;
-			var preset = button?.DataContext as PresetButton;
-			if (preset == null)
-			{
-				return;
-			}
-			SelectPreset(preset.Index);
-		}
-
 		private void SelectPreset(byte index)
 		{
 			SelectedPresetIndex = index;
@@ -430,6 +421,9 @@ namespace VAmp3Editor
 
 		private void SavePreset(int index, VAmp3.Preset preset)
 		{
+			PresetButtonList[index].PresetName = preset.PresetName;
+			PresetButtonList[index].OnPropertyChanged("PresetName");
+
 			_outputDevice.SendEvent(new Melanchall.DryWetMidi.Core.NormalSysExEvent(new VAmp3.SysExWriteSinglePreset()
 			{
 				PresetID = (byte)index,
@@ -440,14 +434,59 @@ namespace VAmp3Editor
 		private void SaveSelectedPreset()
 		{
 			_presetData[SelectedPresetIndex] = CreatePreset();
-			PresetButtonList[SelectedPresetIndex].PresetName = PresetName;
-			PresetButtonList[SelectedPresetIndex].OnPropertyChanged("PresetName");
 			SavePreset(SelectedPresetIndex, _presetData[SelectedPresetIndex]);
+		}
+
+		private void PresetButton_Click(object sender, RoutedEventArgs e)
+		{
+			var button = e.OriginalSource as FrameworkElement;
+			var preset = button?.DataContext as PresetButton;
+			if (preset == null)
+			{
+				return;
+			}
+			SelectPreset(preset.Index);
 		}
 
 		private void SaveButton_Click(object sender, RoutedEventArgs e)
 		{
 			SaveSelectedPreset();
+		}
+
+		private void CopyPreset_Click(object sender, RoutedEventArgs e)
+		{
+			var button = e.OriginalSource as FrameworkElement;
+			var preset = button?.DataContext as PresetButton;
+			if (preset == null)
+			{
+				return;
+			}
+
+			XmlSerializer serializer = new XmlSerializer(typeof(VAmp3.Preset));
+			using (StringWriter writer = new StringWriter())
+			{
+				serializer.Serialize(writer, _presetData[preset.Index]);
+				Clipboard.SetText(writer.ToString());
+			}
+		}
+
+		private void PastePreset_Click(object sender, RoutedEventArgs e)
+		{
+			var button = e.OriginalSource as FrameworkElement;
+			var preset = button?.DataContext as PresetButton;
+			if (preset == null)
+			{
+				return;
+			}
+
+			var text = Clipboard.GetText();
+			XmlSerializer serializer = new XmlSerializer(typeof(VAmp3.Preset));
+			using (StringReader reader = new StringReader(text))
+			{
+				_presetData[preset.Index] = serializer?.Deserialize(reader) as VAmp3.Preset;
+				SavePreset(preset.Index, _presetData[preset.Index]);
+			}
+
 		}
 
 		public event PropertyChangedEventHandler? PropertyChanged;

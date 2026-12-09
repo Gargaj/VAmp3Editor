@@ -34,7 +34,14 @@
 				</ItemsControl.ItemsPanel>
 				<ItemsControl.ItemTemplate>
 					<DataTemplate>
-						<Button Grid.Row="{Binding Bank}" Grid.Column="{Binding Patch}" Content="{Binding PresetName}" Click="PresetButton_Click"/>
+						<Button Grid.Row="{Binding Bank}" Grid.Column="{Binding Patch}" Content="{Binding PresetName}" Click="PresetButton_Click">
+							<Button.ContextMenu>
+								<ContextMenu>
+									<MenuItem Header="Copy" Click="CopyPreset_Click" />
+									<MenuItem Header="Paste and Save" Click="PastePreset_Click"/>
+								</ContextMenu>
+							</Button.ContextMenu>
+						</Button>
 					</DataTemplate>
 				</ItemsControl.ItemTemplate>
 			</ItemsControl>

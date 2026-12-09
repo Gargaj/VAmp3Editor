@@ -25,6 +25,7 @@
 		FlangerStereo = 6,
 	}
 
+	[Serializable]
 	public class Preset
 	{
 		public static readonly byte Size = 0x30;
