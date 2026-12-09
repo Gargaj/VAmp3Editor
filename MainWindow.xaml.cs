@@ -1,4 +1,6 @@
-﻿using System.ComponentModel;
+﻿using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Diagnostics.Metrics;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -11,7 +13,7 @@ namespace VAmp3Editor
 		private string _deviceName = string.Empty;
 		private List<VAmp3.Preset> _presetData = new List<VAmp3.Preset>();
 
-		public List<PresetButton> PresetButtonList { get; } = new List<PresetButton>();
+		public ObservableCollection<PresetButton> PresetButtonList { get; } = new ObservableCollection<PresetButton>();
 		public List<string> MIDIDevices { get; } = new List<string>();
 		public string MIDIDeviceName
 		{
@@ -28,6 +30,8 @@ namespace VAmp3Editor
 				OnDeviceChanged();
 			}
 		}
+
+		public string ProductID { get; set; }
 
 		public string DeviceName
 		{
@@ -174,18 +178,6 @@ namespace VAmp3Editor
 			LayoutRoot.DataContext = this;
 
 			MIDIDevices = Melanchall.DryWetMidi.Multimedia.InputDevice.GetAll().Select(s => s.Name).ToList();
-
-			for (int i = 0; i < 25 * 5; i++)
-			{
-				PresetButtonList.Add(new PresetButton()
-				{
-					PresetName = $"Preset {i}",
-					Index = (byte)i,
-					Bank = (byte)(i / 5),
-					Patch = (byte)(i % 5)
-				});
-			}
-			OnPropertyChanged(nameof(PresetButtonList));
 		}
 
 		void OnDeviceChanged()
@@ -198,19 +190,26 @@ namespace VAmp3Editor
 			_inputDevice.EventReceived += OnEventReceived;
 			_inputDevice.StartEventsListening();
 
-			_outputDevice.SendEvent(new Melanchall.DryWetMidi.Core.NormalSysExEvent(new VAmp3.SysExRequestDeviceName().ToBytes()));
-			_outputDevice.SendEvent(new Melanchall.DryWetMidi.Core.NormalSysExEvent(new VAmp3.SysExRequestAllPresets().ToBytes()));
+			_outputDevice.SendEvent(new Melanchall.DryWetMidi.Core.NormalSysExEvent(new VAmp3.SysExIdentifyDevice().ToBytes()));
 		}
 
 		private void OnEventReceived(object sender, Melanchall.DryWetMidi.Multimedia.MidiEventReceivedEventArgs e)
 		{
-			var pc = e.Event as Melanchall.DryWetMidi.Core.ProgramChangeEvent;
+			Dispatcher.Invoke(() =>
+			{
+				HandleEvent(e.Event);
+			});
+		}
+
+		private void HandleEvent(Melanchall.DryWetMidi.Core.MidiEvent e)
+		{
+			var pc = e as Melanchall.DryWetMidi.Core.ProgramChangeEvent;
 			if (pc != null)
 			{
 				SelectPreset(pc.ProgramNumber);
 			}
 
-			var cc = e.Event as Melanchall.DryWetMidi.Core.ControlChangeEvent;
+			var cc = e as Melanchall.DryWetMidi.Core.ControlChangeEvent;
 			if (cc != null)
 			{
 				switch (cc.ControlNumber)
@@ -251,10 +250,20 @@ namespace VAmp3Editor
 				}
 			}
 
-			var sysex = e.Event as Melanchall.DryWetMidi.Core.NormalSysExEvent;
+			var sysex = e as Melanchall.DryWetMidi.Core.NormalSysExEvent;
 			if (sysex != null)
 			{
 				var sysexCmd = VAmp3.SysEx.CreateCommandFromDataBytes(sysex.Data);
+
+				var identifyDevice = sysexCmd as VAmp3.SysExIdentifyDeviceResponse;
+				if (identifyDevice != null)
+				{
+					ProductID = identifyDevice.ProductID;
+					OnPropertyChanged(nameof(ProductID));
+
+					_outputDevice.SendEvent(new Melanchall.DryWetMidi.Core.NormalSysExEvent(new VAmp3.SysExRequestAllPresets().ToBytes()));
+					_outputDevice.SendEvent(new Melanchall.DryWetMidi.Core.NormalSysExEvent(new VAmp3.SysExRequestDeviceName().ToBytes()));
+				}
 
 				var deviceName = sysexCmd as VAmp3.SysExSetDeviceName;
 				if (deviceName != null)
@@ -269,10 +278,16 @@ namespace VAmp3Editor
 					_presetData.Clear();
 					for (int i = 0; i < allPresets.Presets.Count; i++)
 					{
+						PresetButtonList.Add(new PresetButton()
+						{
+							PresetName = allPresets.Presets[i].PresetName,
+							Index = (byte)i,
+							Bank = (byte)(i / 5),
+							Patch = (byte)(i % 5)
+						});
 						_presetData.Add(allPresets.Presets[i]);
-						PresetButtonList[i].PresetName = allPresets.Presets[i].PresetName;
-						PresetButtonList[i].OnPropertyChanged("PresetName");
 					}
+					OnPropertyChanged(nameof(PresetButtonList));
 				}
 			}
 		}
