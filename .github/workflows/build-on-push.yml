@@ -1,0 +1,19 @@
+name: build-on-push
+on: [push]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v5
+    - name: Setup MSBuild
+      uses: microsoft/setup-msbuild@v2
+    - name: Setup Nuget
+      uses: Nuget/setup-nuget@v2
+    - name: Restore Nuget packages
+      run: nuget restore .\VAmp3Editor.slnx
+    - name: Build Debug
+      run: msbuild .\VAmp3Editor.slnx /t:build /p:Configuration=Debug
+    - name: Build Release
+      run: msbuild .\VAmp3Editor.slnx /t:build /p:Configuration=Release
+
