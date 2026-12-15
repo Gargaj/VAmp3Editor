@@ -19,7 +19,9 @@
 			<TextBlock Padding="10,0,5,0">Product ID:</TextBlock>
 			<TextBlock Text="{Binding ProductID}" Width="200" FontWeight="Bold"/>
 			<TextBlock Padding="10,0,5,0">Device Name:</TextBlock>
-			<TextBox Text="{Binding DeviceName}" Width="200"/>
+			<TextBox Padding="10,0,5,0" Text="{Binding DeviceName}" Width="200"/>
+			<Button Padding="10,0,5,0" Click="LoadPresetsFromDisk_Click">Load preset bank from disk</Button>
+			<Button Padding="10,0,5,0" Click="SavePresetsToDisk_Click">Save preset bank to disk</Button>
 		</StackPanel>
 		<Grid Grid.Row="1">
 			<Grid.ColumnDefinitions>
@@ -59,6 +61,7 @@
 					<TextBlock>Preset name:</TextBlock>
 					<TextBox Text="{Binding PresetName}" Width="200" MaxLength="16"/>
 					<Button Click="SaveButton_Click">Save preset</Button>
+					<Button Click="SaveAllButton_Click">Save all presets</Button>
 				</StackPanel>
 				<StackPanel Orientation="Vertical" Grid.Row="1" Grid.Column="0">
 					<GroupBox Header="Pre-FX">

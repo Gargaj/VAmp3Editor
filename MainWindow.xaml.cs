@@ -1,9 +1,7 @@
 ﻿using System.Collections.ObjectModel;
 using System.ComponentModel;
-using System.Diagnostics.Metrics;
 using System.IO;
 using System.Windows;
-using System.Windows.Controls;
 using System.Xml.Serialization;
 
 namespace VAmp3Editor
@@ -33,7 +31,7 @@ namespace VAmp3Editor
 			}
 		}
 
-		public string ProductID { get; set; }
+		public string ProductID { get; set; } = string.Empty;
 
 		public string DeviceName
 		{
@@ -585,6 +583,14 @@ namespace VAmp3Editor
 			SaveSelectedPreset();
 		}
 
+		private void SaveAllButton_Click(object sender, RoutedEventArgs e)
+		{
+			_outputDevice.SendEvent(new Melanchall.DryWetMidi.Core.NormalSysExEvent(new VAmp3.SysExWriteAllPresets()
+			{
+				Presets = _presetData
+			}.ToBytes()));
+		}
+
 		private void CopyPreset_Click(object sender, RoutedEventArgs e)
 		{
 			var button = e.OriginalSource as FrameworkElement;
@@ -638,6 +644,44 @@ namespace VAmp3Editor
 				_presetData[preset.Index] = presetData;
 				_presetData[preset.Index].PresetName = oldName;
 				SavePreset(preset.Index, _presetData[preset.Index]);
+			}
+		}
+
+		private void LoadPresetsFromDisk_Click(object sender, RoutedEventArgs e)
+		{
+			var dlg = new Microsoft.Win32.OpenFileDialog
+			{
+				FileName = "presets.vamp3xml",
+				DefaultExt = ".vamp3xml",
+				Filter = "V-AMP 3 preset bank (.vamp3xml)|*.vamp3xml"
+			};
+			if (dlg.ShowDialog() == true)
+			{
+				var str = File.ReadAllText(dlg.FileName);
+				XmlSerializer serializer = new XmlSerializer(typeof(List<VAmp3.Preset>));
+				using (StringReader reader = new StringReader(str))
+				{
+					_presetData = serializer?.Deserialize(reader) as List<VAmp3.Preset>;
+				}
+			}
+		}
+
+		private void SavePresetsToDisk_Click(object sender, RoutedEventArgs e)
+		{
+			var dlg = new Microsoft.Win32.SaveFileDialog
+			{
+				FileName = "presets.vamp3xml",
+				DefaultExt = ".vamp3xml",
+				Filter = "V-AMP 3 preset bank (.vamp3xml)|*.vamp3xml"
+			};
+			if (dlg.ShowDialog() == true)
+			{
+				XmlSerializer serializer = new XmlSerializer(typeof(List<VAmp3.Preset>));
+				using (StringWriter writer = new StringWriter())
+				{
+					serializer.Serialize(writer, _presetData);
+					File.WriteAllText(dlg.FileName, writer.ToString());
+				}
 			}
 		}
 
