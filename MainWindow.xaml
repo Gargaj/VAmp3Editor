@@ -96,13 +96,13 @@
 							<ComboBox ItemsSource="{Binding FxPresets}" SelectedIndex="{Binding FxMixAssign}"/>
 							<TextBlock>Type</TextBlock>
 							<ComboBox ItemsSource="{Binding PreFxTypes}" SelectedIndex="{Binding PreFxType}"/>
-							<TextBlock>Param1</TextBlock>
+							<TextBlock Text="{Binding PreFxParamName1, Mode=OneWay}"/>
 							<Slider Minimum="0" Maximum="127" Value="{Binding PreFxParam1}"/>
-							<TextBlock>Param2</TextBlock>
+							<TextBlock Text="{Binding PreFxParamName2, Mode=OneWay}"/>
 							<Slider Minimum="0" Maximum="127" Value="{Binding PreFxParam2}"/>
-							<TextBlock>Param3</TextBlock>
+							<TextBlock Text="{Binding PreFxParamName3, Mode=OneWay}"/>
 							<Slider Minimum="0" Maximum="127" Value="{Binding PreFxParam3}"/>
-							<TextBlock>Param4</TextBlock>
+							<TextBlock Text="{Binding PreFxParamName4, Mode=OneWay}"/>
 							<Slider Minimum="0" Maximum="127" Value="{Binding PreFxParam4}"/>
 						</StackPanel>
 					</GroupBox>
@@ -112,11 +112,11 @@
 						<StackPanel Orientation="Vertical">
 							<TextBlock>Type</TextBlock>
 							<ComboBox ItemsSource="{Binding PostFxTypes}" SelectedIndex="{Binding PostFxType}"/>
-							<TextBlock>Param1</TextBlock>
+							<TextBlock Text="{Binding PostFxParamName1, Mode=OneWay}"/>
 							<Slider Minimum="0" Maximum="127" Value="{Binding PostFxParam1}"/>
-							<TextBlock>Param2</TextBlock>
+							<TextBlock Text="{Binding PostFxParamName2, Mode=OneWay}"/>
 							<Slider Minimum="0" Maximum="127" Value="{Binding PostFxParam2}"/>
-							<TextBlock>Param3</TextBlock>
+							<TextBlock Text="{Binding PostFxParamName3, Mode=OneWay}"/>
 							<Slider Minimum="0" Maximum="127" Value="{Binding PostFxParam3}"/>
 							<TextBlock>Mix</TextBlock>
 							<Slider Minimum="0" Maximum="127" Value="{Binding PostFxMix}"/>

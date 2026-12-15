@@ -158,7 +158,15 @@ namespace VAmp3Editor
 		public byte NoiseGateLevel { get => field; set { field = value; SendCC(25, value); } } = 0;
 		public bool DriveEnabled { get => field; set { field = value; SendCC(26, (byte)(value ? 127 : 0)); } } = false;
 		public bool WahEnabled { get => field; set { field = value; SendCC(27, (byte)(value ? 127 : 0)); } } = false;
-		public byte PreFxType { get => field; set { field = value; SendCC(44, value); } } = 0;
+		public byte PreFxType { get => field; set { 
+				field = value; 
+				SendCC(44, value);
+				OnPropertyChanged(nameof(PreFxParamName1));
+				OnPropertyChanged(nameof(PreFxParamName2));
+				OnPropertyChanged(nameof(PreFxParamName3));
+				OnPropertyChanged(nameof(PreFxParamName4));
+			}
+		} = 0;
 		public byte PreFxParam1 { get => field; set { field = value; SendCC(45, value); } } = 0;
 		public byte PreFxParam2 { get => field; set { field = value; SendCC(46, value); } } = 0;
 		public byte PreFxParam3 { get => field; set { field = value; SendCC(47, value); } } = 0;
@@ -168,11 +176,96 @@ namespace VAmp3Editor
 		public byte DelaySpread { get => field; set { field = value; SendCC(52, value); } } = 0;
 		public byte DelayFeedback { get => field; set { field = value; SendCC(53, value); } } = 0;
 		public byte DelayMix { get => field; set { field = value; SendCC(54, value); } } = 0;
-		public byte PostFxType { get => field; set { field = value; SendCC(55, value); } } = 0;
+		public byte PostFxType { get => field; set { 
+				field = value; 
+				SendCC(55, value);
+				OnPropertyChanged(nameof(PostFxParamName1));
+				OnPropertyChanged(nameof(PostFxParamName2));
+				OnPropertyChanged(nameof(PostFxParamName3));
+			}
+		} = 0;
 		public byte PostFxParam1 { get => field; set { field = value; SendCC(56, value); } } = 0;
 		public byte PostFxParam2 { get => field; set { field = value; SendCC(57, value); } } = 0;
 		public byte PostFxParam3 { get => field; set { field = value; SendCC(58, value); } } = 0;
 		public byte PostFxMix { get => field; set { field = value; SendCC(59, value); } } = 0;
+
+		public string PreFxParamName1
+		{
+			get
+			{
+				switch ((VAmp3.PreFxType)PreFxType)
+				{
+					case VAmp3.PreFxType.Compressor: return "Ratio";
+					case VAmp3.PreFxType.AutoWah: return "Speed";
+					default: return string.Empty;
+				}
+			}
+		}
+
+		public string PreFxParamName2
+		{
+			get
+			{
+				switch ((VAmp3.PreFxType)PreFxType)
+				{
+					case VAmp3.PreFxType.Compressor: return "Attack";
+					case VAmp3.PreFxType.AutoWah: return "Depth";
+					default: return string.Empty;
+				}
+			}
+		}
+
+		public string PreFxParamName3
+		{
+			get
+			{
+				switch ((VAmp3.PreFxType)PreFxType)
+				{
+					case VAmp3.PreFxType.AutoWah: return "Offset";
+					default: return string.Empty;
+				}
+			}
+		}
+
+		public string PreFxParamName4
+		{
+			get
+			{
+				switch ((VAmp3.PreFxType)PreFxType)
+				{
+					case VAmp3.PreFxType.AutoWah: return "Freq Limit";
+					default: return string.Empty;
+				}
+			}
+		}
+
+		public string PostFxParamName1 => "Speed";
+
+		public string PostFxParamName2
+		{
+			get
+			{
+				switch ((VAmp3.PostFxType)PreFxType)
+				{
+					case VAmp3.PostFxType.Tremolo: return string.Empty;
+					default: return "Depth";
+				}
+			}
+		}
+
+		public string PostFxParamName3
+		{
+			get
+			{
+				switch ((VAmp3.PostFxType)PreFxType)
+				{
+					case VAmp3.PostFxType.Phaser:
+					case VAmp3.PostFxType.FlangerMono:
+					case VAmp3.PostFxType.FlangerStereo: return "Feedback"; 
+					default: return string.Empty;
+				}
+			}
+		}
 
 		public MainWindow()
 		{
@@ -233,7 +326,14 @@ namespace VAmp3Editor
 					case 26: DriveEnabled = cc.ControlValue != 0; OnPropertyChanged(nameof(DriveEnabled)); break;
 					case 27: WahEnabled = cc.ControlValue != 0; OnPropertyChanged(nameof(WahEnabled)); break;
 
-					case 44: PreFxType = cc.ControlValue; OnPropertyChanged(nameof(PreFxType)); break;
+					case 44: 
+						PreFxType = cc.ControlValue; 
+						OnPropertyChanged(nameof(PreFxType));
+						OnPropertyChanged(nameof(PreFxParamName1));
+						OnPropertyChanged(nameof(PreFxParamName2));
+						OnPropertyChanged(nameof(PreFxParamName3));
+						OnPropertyChanged(nameof(PreFxParamName4));
+						break;
 					case 45: PreFxParam1 = cc.ControlValue; OnPropertyChanged(nameof(PreFxParam1)); break;
 					case 46: PreFxParam2 = cc.ControlValue; OnPropertyChanged(nameof(PreFxParam2)); break;
 					case 47: PreFxParam3 = cc.ControlValue; OnPropertyChanged(nameof(PreFxParam3)); break;
@@ -244,7 +344,13 @@ namespace VAmp3Editor
 					case 52: DelaySpread = cc.ControlValue; OnPropertyChanged(nameof(DelaySpread)); break;
 					case 53: DelayFeedback = cc.ControlValue; OnPropertyChanged(nameof(DelayFeedback)); break;
 					case 54: DelayMix = cc.ControlValue; OnPropertyChanged(nameof(DelayMix)); break;
-					case 55: PostFxType = cc.ControlValue; OnPropertyChanged(nameof(PostFxType)); break;
+					case 55:
+						PostFxType = cc.ControlValue; 
+						OnPropertyChanged(nameof(PostFxType));
+						OnPropertyChanged(nameof(PostFxParamName1));
+						OnPropertyChanged(nameof(PostFxParamName2));
+						OnPropertyChanged(nameof(PostFxParamName3));
+						break;
 					case 56: PostFxParam1 = cc.ControlValue; OnPropertyChanged(nameof(PostFxParam1)); break;
 					case 57: PostFxParam2 = cc.ControlValue; OnPropertyChanged(nameof(PostFxParam2)); break;
 					case 58: PostFxParam3 = cc.ControlValue; OnPropertyChanged(nameof(PostFxParam3)); break;
@@ -374,6 +480,14 @@ namespace VAmp3Editor
 			OnPropertyChanged(nameof(PostFxParam2));
 			OnPropertyChanged(nameof(PostFxParam3));
 			OnPropertyChanged(nameof(PostFxMix));
+
+			OnPropertyChanged(nameof(PreFxParamName1));
+			OnPropertyChanged(nameof(PreFxParamName2));
+			OnPropertyChanged(nameof(PreFxParamName3));
+			OnPropertyChanged(nameof(PreFxParamName4));
+			OnPropertyChanged(nameof(PostFxParamName1));
+			OnPropertyChanged(nameof(PostFxParamName2));
+			OnPropertyChanged(nameof(PostFxParamName3));
 
 			_outputDevice.SendEvent(new Melanchall.DryWetMidi.Core.ProgramChangeEvent(new Melanchall.DryWetMidi.Common.SevenBitNumber(SelectedPresetIndex)));
 		}
@@ -528,5 +642,5 @@ namespace VAmp3Editor
 				PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
 			}
 		}
-	}
+  }
 }
