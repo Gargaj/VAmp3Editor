@@ -202,6 +202,8 @@ namespace VAmp3Editor
 			}
 		}
 
+		public bool PreFxParam1Enabled => !string.IsNullOrEmpty(PreFxParamName1);
+
 		public string PreFxParamName2
 		{
 			get
@@ -215,6 +217,8 @@ namespace VAmp3Editor
 			}
 		}
 
+		public bool PreFxParam2Enabled => !string.IsNullOrEmpty(PreFxParamName2);
+
 		public string PreFxParamName3
 		{
 			get
@@ -226,6 +230,8 @@ namespace VAmp3Editor
 				}
 			}
 		}
+
+		public bool PreFxParam3Enabled => !string.IsNullOrEmpty(PreFxParamName3);
 
 		public string PreFxParamName4
 		{
@@ -239,7 +245,13 @@ namespace VAmp3Editor
 			}
 		}
 
+		public bool PreFxParam4Enabled => !string.IsNullOrEmpty(PreFxParamName4);
+
+
 		public string PostFxParamName1 => "Speed";
+
+		public bool PostFxParam1Enabled => !string.IsNullOrEmpty(PostFxParamName1);
+
 
 		public string PostFxParamName2
 		{
@@ -252,6 +264,9 @@ namespace VAmp3Editor
 				}
 			}
 		}
+
+		public bool PostFxParam2Enabled => !string.IsNullOrEmpty(PostFxParamName2);
+
 
 		public string PostFxParamName3
 		{
@@ -266,6 +281,9 @@ namespace VAmp3Editor
 				}
 			}
 		}
+
+		public bool PostFxParam3Enabled => !string.IsNullOrEmpty(PostFxParamName3);
+
 
 		public MainWindow()
 		{

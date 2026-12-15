@@ -97,13 +97,13 @@
 							<TextBlock>Type</TextBlock>
 							<ComboBox ItemsSource="{Binding PreFxTypes}" SelectedIndex="{Binding PreFxType}"/>
 							<TextBlock Text="{Binding PreFxParamName1, Mode=OneWay}"/>
-							<Slider Minimum="0" Maximum="127" Value="{Binding PreFxParam1}"/>
+							<Slider Minimum="0" Maximum="127" Value="{Binding PreFxParam1}" IsEnabled="{Binding PreFxParam1Enabled}"/>
 							<TextBlock Text="{Binding PreFxParamName2, Mode=OneWay}"/>
-							<Slider Minimum="0" Maximum="127" Value="{Binding PreFxParam2}"/>
+							<Slider Minimum="0" Maximum="127" Value="{Binding PreFxParam2}" IsEnabled="{Binding PreFxParam2Enabled}"/>
 							<TextBlock Text="{Binding PreFxParamName3, Mode=OneWay}"/>
-							<Slider Minimum="0" Maximum="127" Value="{Binding PreFxParam3}"/>
+							<Slider Minimum="0" Maximum="127" Value="{Binding PreFxParam3}" IsEnabled="{Binding PreFxParam3Enabled}"/>
 							<TextBlock Text="{Binding PreFxParamName4, Mode=OneWay}"/>
-							<Slider Minimum="0" Maximum="127" Value="{Binding PreFxParam4}"/>
+							<Slider Minimum="0" Maximum="127" Value="{Binding PreFxParam4}" IsEnabled="{Binding PreFxParam4Enabled}"/>
 						</StackPanel>
 					</GroupBox>
 				</StackPanel>
@@ -113,11 +113,11 @@
 							<TextBlock>Type</TextBlock>
 							<ComboBox ItemsSource="{Binding PostFxTypes}" SelectedIndex="{Binding PostFxType}"/>
 							<TextBlock Text="{Binding PostFxParamName1, Mode=OneWay}"/>
-							<Slider Minimum="0" Maximum="127" Value="{Binding PostFxParam1}"/>
+							<Slider Minimum="0" Maximum="127" Value="{Binding PostFxParam1}" IsEnabled="{Binding PostFxParam1Enabled}"/>
 							<TextBlock Text="{Binding PostFxParamName2, Mode=OneWay}"/>
-							<Slider Minimum="0" Maximum="127" Value="{Binding PostFxParam2}"/>
+							<Slider Minimum="0" Maximum="127" Value="{Binding PostFxParam2}" IsEnabled="{Binding PostFxParam2Enabled}"/>
 							<TextBlock Text="{Binding PostFxParamName3, Mode=OneWay}"/>
-							<Slider Minimum="0" Maximum="127" Value="{Binding PostFxParam3}"/>
+							<Slider Minimum="0" Maximum="127" Value="{Binding PostFxParam3}" IsEnabled="{Binding PostFxParam3Enabled}"/>
 							<TextBlock>Mix</TextBlock>
 							<Slider Minimum="0" Maximum="127" Value="{Binding PostFxMix}"/>
 						</StackPanel>
