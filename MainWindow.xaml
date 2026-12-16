@@ -15,13 +15,15 @@
 		</Grid.RowDefinitions>
 		<StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
 			<TextBlock Padding="0,0,5,0">Devices:</TextBlock>
-			<ComboBox ItemsSource="{Binding MIDIDevices}" SelectedValue="{Binding MIDIDeviceName}" Width="200"/>
-			<TextBlock Padding="10,0,5,0">Product ID:</TextBlock>
-			<TextBlock Text="{Binding ProductID}" Width="200" FontWeight="Bold"/>
-			<TextBlock Padding="10,0,5,0">Device Name:</TextBlock>
-			<TextBox Padding="10,0,5,0" Text="{Binding DeviceName}" Width="200"/>
-			<Button Padding="10,0,5,0" Click="LoadPresetsFromDisk_Click">Load preset bank from disk</Button>
-			<Button Padding="10,0,5,0" Click="SavePresetsToDisk_Click">Save preset bank to disk</Button>
+			<ComboBox ItemsSource="{Binding MIDIDevices}" SelectedItem="{Binding SelectedDevice}" Width="300">
+				<ComboBox.ItemTemplate>
+					<DataTemplate>
+						<TextBlock Text="{Binding Text}" />
+					</DataTemplate>
+				</ComboBox.ItemTemplate>
+			</ComboBox>
+			<Button Click="LoadPresetsFromDisk_Click">Load preset bank from disk</Button>
+			<Button Click="SavePresetsToDisk_Click">Save preset bank to disk</Button>
 		</StackPanel>
 		<Grid Grid.Row="1">
 			<Grid.ColumnDefinitions>
